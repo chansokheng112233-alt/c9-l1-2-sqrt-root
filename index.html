@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Master - វិធីគុណលើរ៉ាឌីកាល់</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;700&family=Moul&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --accent: #d4af37;
+            --bg-color: #f1f5f9;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+        }
+
+        * { box-sizing: border-box; font-family: 'Kantumruy Pro', 'Poppins', sans-serif; }
+
+        body {
+            background-color: #0f172a;
+            background-image: radial-gradient(circle at 1px 1px, #1e293b 1px, transparent 0);
+            background-size: 40px 40px;
+            margin: 0; padding: 15px; display: flex; justify-content: center; align-items: center; min-height: 100vh;
+        }
+
+        .main-wrapper {
+            width: 100%; max-width: 800px; background: var(--white); border-radius: 35px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); overflow: hidden; position: relative;
+        }
+
+        /* Branding Header */
+        .brand-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            padding: 25px; text-align: center; border-bottom: 5px solid var(--accent); color: white;
+        }
+        .brand-header h1 { font-family: 'Moul'; font-size: 20px; margin: 0; color: var(--accent); }
+        .author-name { font-size: 15px; margin-top: 5px; font-weight: 300; opacity: 0.9; }
+
+        .container { padding: 35px; text-align: center; min-height: 500px; }
+
+        /* Form Styling */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; }
+        .full { grid-column: span 2; }
+        label { font-weight: bold; color: var(--primary); font-size: 14px; margin-bottom: 5px; display: block; }
+        input, select {
+            width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #e2e8f0;
+            font-size: 16px; background: #f8fafc; transition: 0.3s;
+        }
+        input:focus { border-color: var(--accent); outline: none; background: white; }
+
+        .btn-action {
+            background: var(--primary); color: white; border: none; padding: 18px 30px;
+            border-radius: 50px; font-size: 18px; font-weight: bold; cursor: pointer;
+            width: 100%; transition: 0.3s; margin-top: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-action:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        /* Quiz UI */
+        .quiz-status { display: flex; justify-content: space-between; margin-bottom: 25px; }
+        .level-tag { background: #fef3c7; color: #92400e; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+        
+        .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 10px; margin-bottom: 35px; overflow: hidden; }
+        .progress-bar { height: 100%; background: var(--accent); width: 0%; transition: 0.5s; }
+
+        .question-display {
+            background: #f8fafc; border: 2px dashed #cbd5e1; padding: 45px 20px; border-radius: 25px;
+            font-size: 38px; font-weight: 800; color: var(--primary); margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .opt-btn {
+            background: white; border: 2px solid #e2e8f0; padding: 20px; border-radius: 18px;
+            cursor: pointer; font-size: 20px; font-weight: 600; transition: 0.2s; color: var(--text-dark);
+        }
+        .opt-btn:hover { border-color: var(--accent); background: #fffbeb; transform: translateY(-2px); }
+
+        /* Certificate Styling */
+        #cert-capture {
+            background: #fff; border: 15px solid var(--primary); padding: 40px; border-radius: 10px;
+            text-align: center; color: var(--primary); position: relative;
+        }
+        .cert-inner { border: 2px solid var(--accent); padding: 30px; position: relative; }
+        .cert-title { font-family: 'Moul'; font-size: 32px; color: var(--accent); margin-bottom: 10px; }
+        .student-name { font-family: 'Moul'; font-size: 30px; margin: 15px 0; border-bottom: 2px solid #ddd; display: inline-block; padding: 0 40px; }
+        .final-score { font-size: 70px; font-weight: 800; color: #1e3a8a; margin: 20px 0; }
+        .cert-footer { display: flex; justify-content: space-between; margin-top: 50px; font-size: 14px; text-align: left; }
+        .sign-area { text-align: center; }
+        .sign-font { font-family: 'Moul'; font-size: 16px; margin-top: 5px; color: #333; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <!-- Branding Header -->
+        <div class="brand-header">
+            <h1>កម្មវិធីប្រកួតប្រជែងគណិតវិទ្យា</h1>
+            <div class="author-name">រៀបរៀងដោយ៖ លោកគ្រូ <b>ចាន់ សុខហេង</b></div>
+        </div>
+
+        <!-- Section 1: User Registration -->
+        <div id="screen-info" class="container">
+            <h2 style="margin-bottom: 30px;">ចុះឈ្មោះចូលរួម</h2>
+            <div class="form-grid">
+                <div class="full"><label>ឈ្មោះសិស្ស</label><input type="text" id="name" placeholder="វាយឈ្មោះពេញរបស់អ្នក..."></div>
+                <div>
+                    <label>ភេទ</label>
+                    <select id="gender">
+                        <option value="ប្រុស">ប្រុស</option>
+                        <option value="ស្រី">ស្រី</option>
+                    </select>
+                </div>
+                <div><label>ថ្នាក់ទី</label><input type="text" id="grade" placeholder="ឧ. ៩"></div>
+                <div class="full">
+                    <label>មកពីខេត្ត/ក្រុង</label>
+                    <select id="province">
+                        <option value="">--ជ្រើសរើសខេត្ត--</option>
+                        <script>
+                            const provinces = ["ភ្នំពេញ", "កណ្តាល", "សៀមរាប", "ព្រះសីហនុ", "បាត់ដំបង", "កំពង់ចាម", "កំពង់ធំ", "កំពង់ស្ពឺ", "កំពត", "កែប", "កោះកុង", "ក្រចេះ", "តាកែវ", "ត្បូងឃ្មុំ", "បន្ទាយមានជ័យ", "ប៉ៃលិន", "ពោធិ៍សាត់", "ព្រះវិហារ", "ព្រៃវែង", "មណ្ឌលគិរី", "រតនគិរី", "ស្វាយរៀង", "ស្ទឹងត្រែង", "ឧត្តរមានជ័យ"];
+                            provinces.sort().forEach(p => document.write(`<option value="${p}">${p}</option>`));
+                        </script>
+                    </select>
+                </div>
+                <div class="full"><label>ឈ្មោះសាលារៀន</label><input type="text" id="school" placeholder="វិទ្យាល័យ ឬអនុវិទ្យាល័យ..."></div>
+            </div>
+            <button class="btn-action" onclick="startQuiz()">ចាប់ផ្តើមប្រកួតឥឡូវនេះ 🚀</button>
+        </div>
+
+        <!-- Section 2: Quiz -->
+        <div id="screen-quiz" class="container hidden">
+            <div class="quiz-status">
+                <div class="level-tag" id="level-label">កម្រិតទី ១</div>
+                <div style="font-weight: bold; color: var(--primary);">សំណួរ៖ <span id="q-index">1</span>/50</div>
+            </div>
+            <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+            
+            <div class="question-display" id="question-text">...</div>
+            
+            <div class="options-grid" id="options-container"></div>
+            
+            <p style="margin-top: 40px; font-size: 13px; color: #94a3b8;">រៀបរៀងដោយ៖ ចាន់ សុខហេង</p>
+        </div>
+
+        <!-- Section 3: Final Result -->
+        <div id="screen-result" class="container hidden">
+            <div id="cert-capture">
+                <div class="cert-inner">
+                    <div class="cert-title">វិញ្ញាបនបត្រឆ្នើម</div>
+                    <p style="margin: 0; font-size: 16px;">សមិទ្ធផលក្នុងមេរៀន៖ វិធីគុណលើរ៉ាឌីកាល់</p>
+                    <p style="margin: 20px 0 5px 0;">ជូនចំពោះសិស្សឈ្មោះ</p>
+                    <div class="student-name" id="res-name">...</div>
+                    <p>ដែលបានបញ្ចប់ការសាកល្បងដោយជោគជ័យ ក្នុងពិន្ទុ៖</p>
+                    <div class="final-score" id="res-score">0 / 50</div>
+                    
+                    <div style="text-align: left; display: inline-block; width: 80%; background: #f8fafc; padding: 15px; border-radius: 10px; font-size: 14px;">
+                        សាលា៖ <b id="res-school">...</b><br>
+                        មកពី៖ <b id="res-province">...</b> | ភេទ៖ <b id="res-gender">...</b> | ថ្នាក់ទី៖ <b id="res-grade">...</b>
+                    </div>
+
+                    <div class="cert-footer">
+                        <div>កាលបរិច្ឆេទ៖<br><b id="res-date">...</b></div>
+                        <div class="sign-area">
+                            អ្នករៀបរៀងកម្មវិធី
+                            <div class="sign-font">ចាន់ សុខហេង</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-action" style="background: #059669;" onclick="downloadCert()">📥 ទាញយកលទ្ធផលជា PNG</button>
+            <button class="btn-action" style="background: #64748b; margin-top: 10px;" onclick="location.reload()">🔄 សាកល្បងម្តងទៀត</button>
+        </div>
+    </div>
+
+    <script>
+        const mathData = [
+            // Level 1: Basics
+            {q: "√3 × √12", a: "6", o: ["√15", "36", "√6"]},
+            {q: "√8 × √2", a: "4", o: ["16", "√10", "8"]},
+            {q: "√5 × √20", a: "10", o: ["√25", "20", "√100"]},
+            {q: "√7 × √7", a: "7", o: ["49", "√14", "1"]},
+            {q: "√2 × √18", a: "6", o: ["√20", "18", "4"]},
+            {q: "√27 × √3", a: "9", o: ["√30", "3", "81"]},
+            {q: "√10 × √40", a: "20", o: ["400", "√50", "10"]},
+            {q: "√6 × √24", a: "12", o: ["√30", "6", "14"]},
+            {q: "√11 × √11", a: "11", o: ["121", "√22", "1"]},
+            {q: "√0.5 × √2", a: "1", o: ["√1", "0.5", "2"]},
+            
+            // Level 2: Cube Roots
+            {q: "∛2 × ∛4", a: "2", o: ["∛6", "8", "4"]},
+            {q: "∛9 × ∛3", a: "3", o: ["27", "∛12", "9"]},
+            {q: "∛25 × ∛5", a: "5", o: ["125", "∛30", "∛50"]},
+            {q: "∛10 × ∛100", a: "10", o: ["100", "1000", "∛110"]},
+            {q: "∛-8 × ∛1", a: "-2", o: ["2", "-8", "0"]},
+            {q: "∛-27 × ∛-1", a: "3", o: ["-3", "27", "9"]},
+            {q: "∛16 × ∛4", a: "4", o: ["∛20", "8", "64"]},
+            {q: "∛a² × ∛a", a: "a", o: ["a³", "∛3a", "a²"]},
+            {q: "∛0.1 × ∛0.01", a: "0.1", o: ["0.01", "1", "0.001"]},
+            {q: "∛54 × ∛4", a: "6", o: ["∛216", "12", "3"]},
+
+            // Level 3: Coefficients
+            {q: "2√3 × 3√3", a: "18", o: ["6√3", "6", "54"]},
+            {q: "5√2 × 2√8", a: "40", o: ["10√16", "10√10", "20"]},
+            {q: "-2√5 × √5", a: "-10", o: ["-2√10", "10", "-5"]},
+            {q: "4∛2 × 2∛4", a: "16", o: ["8∛8", "8", "32"]},
+            {q: "½√2 × 4√2", a: "4", o: ["2", "8", "√2"]},
+            {q: "3∛x × 2∛x²", a: "6x", o: ["6∛x²", "5x", "x"]},
+            {q: "2√7 × √7 × 3", a: "42", o: ["6√7", "21", "14"]},
+            {q: "(-1√2) × (-3√2)", a: "6", o: ["-6", "3√2", "4"]},
+            {q: "√3 × √2 × √6", a: "6", o: ["√11", "36", "√36"]},
+            {q: "10√0.1 × √0.1", a: "1", o: ["10", "0.1", "100"]},
+
+            // Level 4: Algebraic
+            {q: "(√x+1)(√x-1)", a: "x-1", o: ["x+1", "x²-1", "√x²-1"]},
+            {q: "(√2-1)(√2+1)", a: "1", o: ["3", "√2", "2"]},
+            {q: "√a³ × √a", a: "a²", o: ["a⁴", "a³", "√a⁴"]},
+            {q: "√2x × √8x", a: "4x", o: ["16x²", "√10x", "4x²"]},
+            {q: "(√3)² × √3", a: "3√3", o: ["9", "3", "27"]},
+            {q: "∛2y² × ∛4y", a: "2y", o: ["8y³", "2y²", "∛6y³"]},
+            {q: "√x+1 × √x+1", a: "x+1", o: ["(x+1)²", "√2x+2", "x²+1"]},
+            {q: "√2(√2 + √8)", a: "6", o: ["2+√16", "4", "10"]},
+            {q: "√12 × √3 × a", a: "6a", o: ["√36a", "36a", "6"]},
+            {q: "√5(√20-1)", a: "10-√5", o: ["10-5", "√100-1", "5"]},
+
+            // Level 5: Genius
+            {q: "√(2+√3) × √(2-√3)", a: "1", o: ["√1", "2", "4-3"]},
+            {q: "∛(a-b) × ∛(a²+ab+b²)", a: "a-b", o: ["∛(a³-b³)", "a³-b³", "a+b"]},
+            {q: "√2 × ∛2 × √2 × ∛4", a: "4", o: ["2", "8", "√16"]},
+            {q: "√√16 × ∛√64", a: "4", o: ["2", "8", "16"]},
+            {q: "(√5-√3)(√5+√3)", a: "2", o: ["8", "√2", "15"]},
+            {q: "∛(x+y)² × ∛x+y", a: "x+y", o: ["(x+y)³", "∛3(x+y)", "x²+y²"]},
+            {q: "√18 × √2 × 0", a: "0", o: ["6", "36", "1"]},
+            {q: "√3 × √2 × √6 × √1", a: "6", o: ["36", "√12", "1"]},
+            {q: "√50/√2 × √4", a: "10", o: ["5", "20", "√100"]},
+            {q: "√π × √π", a: "π", o: ["π²", "√2π", "3.14"]}
+        ];
+
+        let currentIndex = 0;
+        let score = 0;
+        let userData = {};
+
+        function startQuiz() {
+            userData = {
+                name: document.getElementById('name').value,
+                gender: document.getElementById('gender').value,
+                grade: document.getElementById('grade').value,
+                province: document.getElementById('province').value,
+                school: document.getElementById('school').value
+            };
+
+            if(!userData.name || !userData.province || !userData.school) {
+                alert("សូមបំពេញព័ត៌មានឱ្យបានគ្រប់គ្រាន់!");
+                return;
+            }
+
+            document.getElementById('screen-info').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const currentObj = mathData[currentIndex];
+            document.getElementById('q-index').innerText = currentIndex + 1;
+            document.getElementById('level-label').innerText = `កម្រិតទី ${Math.floor(currentIndex/10) + 1}`;
+            document.getElementById('progress-bar').style.width = `${((currentIndex+1)/50)*100}%`;
+            document.getElementById('question-text').innerText = currentObj.q + " = ?";
+
+            const options = [...currentObj.o, currentObj.a].sort(() => Math.random() - 0.5);
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    if(opt === currentObj.a) score++;
+                    currentIndex++;
+                    if(currentIndex < 50) renderQuestion();
+                    else finishQuiz();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function finishQuiz() {
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+            
+            document.getElementById('res-name').innerText = userData.name;
+            document.getElementById('res-score').innerText = `${score} / 50`;
+            document.getElementById('res-school').innerText = userData.school;
+            document.getElementById('res-province').innerText = userData.province;
+            document.getElementById('res-gender').innerText = userData.gender;
+            document.getElementById('res-grade').innerText = userData.grade;
+            document.getElementById('res-date').innerText = new Date().toLocaleDateString('km-KH');
+        }
+
+        function downloadCert() {
+            const cert = document.getElementById('cert-capture');
+            html2canvas(cert, { scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Result_${userData.name}.png`;
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
